@@ -70,6 +70,7 @@ jobs:
         with:
           name: android-test-results
           path: shared/build/reports/tests/
+          retention-days: 5
 
       - name: Upload Detekt report
         if: always()
@@ -78,6 +79,7 @@ jobs:
           name: detekt-report
           # Per subproject since detekt moved off the root project, which owns no Kotlin compilation.
           path: '**/build/reports/detekt/'
+          retention-days: 5
 
   ios:
     name: iOS

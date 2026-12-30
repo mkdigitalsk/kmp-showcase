@@ -91,6 +91,7 @@ jobs:
         with:
           name: androidApp-${{ steps.version.outputs.name }}
           path: androidApp/build/outputs/apk/release/*.apk
+          retention-days: 5
 
   # ── iOS → TestFlight — scaffold, inert until the Apple Developer licence exists ──────────────
   #

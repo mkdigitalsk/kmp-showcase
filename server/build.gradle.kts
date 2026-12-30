@@ -1,3 +1,28 @@
+buildscript {
+    dependencies {
+        classpath(platform(libs.jackson.bom)) {
+            because(
+                "the Ktor plugin brings an unpatched Jackson through jib: " +
+                    "GHSA-cxp5-3px4-pw24, GHSA-wv8q-qhhj-9h54, GHSA-7hhh-6rmp-j9qf"
+            )
+        }
+        constraints {
+            classpath(libs.guava) {
+                because("the Ktor plugin brings an unpatched Guava through jib: GHSA-xxph-c9ww-hj94")
+            }
+            classpath(libs.build.log4j.core) {
+                because("the Ktor plugin brings an unpatched log4j-core through shadow: GHSA-h383-gmxw-35v2")
+            }
+            classpath(libs.build.log4j.api) {
+                because("the Ktor plugin brings an unpatched log4j-api through shadow: GHSA-qv9r-c865-cp47")
+            }
+            classpath(libs.build.plexus.utils) {
+                because("the Ktor plugin brings an unpatched plexus-utils through shadow: GHSA-6fmv-xxpf-w3cw")
+            }
+        }
+    }
+}
+
 plugins {
     alias(libs.plugins.kotlin.jvm)
     alias(libs.plugins.kotlin.serialization)
@@ -70,6 +95,12 @@ dependencies {
 
     // Security
     implementation(libs.bcrypt)
+    implementation(platform(libs.jackson.bom)) {
+        because(
+            "java-jwt and jwks-rsa bring an unpatched Jackson: " +
+                "GHSA-cxp5-3px4-pw24, GHSA-wv8q-qhhj-9h54, GHSA-7hhh-6rmp-j9qf"
+        )
+    }
 
     // Logging
     implementation(libs.logback)

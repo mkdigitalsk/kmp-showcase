@@ -24,6 +24,9 @@ buildscript {
             classpath(libs.build.commons.lang3) {
                 because("AGP brings an unpatched commons-lang3 through commons-compress: GHSA-j288-q9x7-2f5v")
             }
+            classpath(libs.guava) {
+                because("AGP and the Kotlin toolchain bring an unpatched Guava: GHSA-xxph-c9ww-hj94")
+            }
         }
     }
 }
@@ -115,5 +118,13 @@ subprojects {
             rootProject.libs.build.opentelemetry.api,
             rootProject.libs.build.opentelemetry.context,
         ).forEach { library -> project.dependencies.constraints.add(name, library) { because(reason) } }
+    }
+    configurations.matching { it.isCanBeDeclared }.configureEach {
+        project.dependencies.constraints.add(name, rootProject.libs.guava) {
+            because(
+                "CameraX, media3, lint, the Kotlin toolchain and the server's jwks-rsa bring an unpatched Guava: " +
+                    "GHSA-xxph-c9ww-hj94"
+            )
+        }
     }
 }
